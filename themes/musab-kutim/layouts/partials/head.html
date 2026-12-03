@@ -22,14 +22,13 @@
 <meta name="twitter:image" content="{{ $ogImage | absURL }}">
 
 <link rel="icon" type="image/svg+xml" href="{{ "images/logo.svg" | relURL }}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="dns-prefetch" href="https://fonts.googleapis.com">
-<link rel="dns-prefetch" href="https://fonts.gstatic.com">
-{{- $fontURL := "https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" -}}
-<link rel="preload" as="style" href="{{ $fontURL }}" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="{{ $fontURL }}"></noscript>
 
+{{- /* Critical self-hosted fonts: preload the weights used above the fold */ -}}
+<link rel="preload" as="font" type="font/woff2" href="{{ "fonts/plus-jakarta-sans-latin-400.woff2" | relURL }}" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="{{ "fonts/amiri-latin-700.woff2" | relURL }}" crossorigin>
+
+{{- $fonts := resources.Get "css/fonts.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $fonts.RelPermalink }}">
 {{- $css := resources.Get "css/app.css" | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 
