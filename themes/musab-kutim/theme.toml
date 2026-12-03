@@ -1,0 +1,10 @@
+name = "Mus'ab Kutim"
+license = "MIT"
+description = "Tema kustom untuk Pondok Pesantren Mus'ab bin Umair, Kutai Timur."
+author = "Pondok Pesantren Mus'ab bin Umair"
+homepage = "https://musabkutim.sch.id"
+min_version = "0.125.0"
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"

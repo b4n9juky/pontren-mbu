@@ -1,0 +1,19 @@
+{{- $img := .Params.image | default .Site.Params.parallaxImage | default "images/parallax.svg" -}}
+<section class="relative pt-32 pb-16 sm:pt-40 sm:pb-20 overflow-hidden">
+  <div class="absolute inset-0 bg-cover bg-center" style="background-image:url('{{ $img | relURL }}');"></div>
+  <div class="absolute inset-0" style="background:linear-gradient(135deg, rgba(117,85,60,0.9) 0%, rgba(102,110,82,0.82) 100%);"></div>
+  <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-sand-100">
+    <nav aria-label="Breadcrumb" class="mb-4 text-xs sm:text-sm text-sand-200">
+      <ol class="flex items-center gap-2">
+        <li><a href="{{ "" | relURL }}" class="hover:text-sand-100 transition">Beranda</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="text-sand-100 font-medium">{{ .Title }}</li>
+      </ol>
+    </nav>
+    <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">{{ .Title }}</h1>
+    {{ with .Description }}
+    <p class="mt-4 max-w-2xl text-sm sm:text-base text-sand-200 leading-relaxed">{{ . }}</p>
+    {{ end }}
+    <div class="mt-6 h-px w-20 bg-terracotta-500"></div>
+  </div>
+</section>

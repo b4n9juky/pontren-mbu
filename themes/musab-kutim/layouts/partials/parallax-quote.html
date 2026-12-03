@@ -1,0 +1,15 @@
+{{- $img := .Site.Params.parallaxImage | default "images/parallax.svg" -}}
+<section class="parallax-section relative py-28 sm:py-36" data-parallax style="background-image:url('{{ $img | relURL }}');">
+  <div class="absolute inset-0" style="background-color:rgba(117,85,60,0.8);"></div>
+  <div class="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center text-sand-100">
+    <div class="mx-auto mb-8 h-px w-24 bg-terracotta-500"></div>
+    <svg class="mx-auto mb-6 h-10 w-10 text-terracotta-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg>
+    <p class="font-serif text-2xl sm:text-3xl lg:text-4xl leading-relaxed">
+      &ldquo;{{ .Site.Params.quoteText | default "Barangsiapa menempuh jalan untuk mencari ilmu, maka Allah akan memudahkan baginya jalan menuju surga." }}&rdquo;
+    </p>
+    <p class="mt-6 text-sm sm:text-base font-medium tracking-widest uppercase text-sand-200">
+      {{ .Site.Params.quoteSource | default "HR. Muslim" }}
+    </p>
+    <div class="mx-auto mt-8 h-px w-24 bg-terracotta-500"></div>
+  </div>
+</section>

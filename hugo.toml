@@ -1,0 +1,77 @@
+baseURL = "https://musabkutim.sch.id/"
+locale = "id"
+defaultContentLanguage = "id"
+title = "Pondok Pesantren Mus'ab bin Umair"
+theme = "musab-kutim"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  description = "Portal resmi Pondok Pesantren Mus'ab bin Umair, Kutai Timur, Kalimantan Timur. Membentuk generasi Qur'ani, berakhlak mulia, dan berwawasan luas."
+  author = "Pondok Pesantren Mus'ab bin Umair"
+  keywords = "pesantren, kutai timur, tahfidz, santri, pendidikan islam, kalimantan timur"
+  logo = "images/logo.svg"
+  heroImage = "images/hero.svg"
+  parallaxImage = "images/parallax.svg"
+  address = "Jl. Poros Sangatta - Bontang, Kabupaten Kutai Timur, Kalimantan Timur 75683"
+  phone = "+62 812 3456 7890"
+  email = "info@musabkutim.sch.id"
+  whatsapp = "6281234567890"
+  officeHours = "Senin - Jumat: 08.00 - 16.00 WITA"
+  mapsURL = "https://maps.google.com/?q=Kutai+Timur"
+  heroBadge = "Kutai Timur • Kalimantan Timur"
+  heroTitle = "Membentuk Generasi Qur'ani, Berakhlak Mulia & Berwawasan Luas"
+  heroSubtitle = "Pondok Pesantren Mus'ab bin Umair hadir di Kutai Timur untuk membina santri dengan ilmu, iman, dan adab menuju generasi yang unggul dan berdaya saing global."
+  quoteText = "Barangsiapa menempuh jalan untuk mencari ilmu, maka Allah akan memudahkan baginya jalan menuju surga."
+  quoteSource = "HR. Muslim"
+
+  [params.stats]
+    santri = "500+"
+    pengajar = "45+"
+    tahfidz = "30 Juz"
+    ekstrakurikuler = "12+"
+
+  [params.social]
+    facebook = "https://facebook.com/musabkutim"
+    instagram = "https://instagram.com/musabkutim"
+    youtube = "https://youtube.com/@musabkutim"
+    tiktok = "https://tiktok.com/@musabkutim"
+
+[[menu.main]]
+  name = "Beranda"
+  url = "/"
+  weight = 1
+
+[[menu.main]]
+  name = "Profil"
+  url = "/profil/"
+  weight = 2
+
+[[menu.main]]
+  name = "Program Pendidikan"
+  url = "/program/"
+  weight = 3
+
+[[menu.main]]
+  name = "Berita"
+  url = "/berita/"
+  weight = 4
+
+[[menu.main]]
+  name = "Kontak"
+  url = "/#kontak"
+  weight = 5
+
+[[menu.main]]
+  name = "Info PSB"
+  url = "/psb/"
+  weight = 6
+  [menu.main.params]
+    cta = true
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    style = "monokai"

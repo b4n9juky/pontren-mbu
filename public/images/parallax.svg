@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#75553C"/>
+      <stop offset="1" stop-color="#666E52"/>
+    </linearGradient>
+    <pattern id="geo" width="80" height="80" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect x="0" y="0" width="80" height="80" fill="none" stroke="#EFECE3" stroke-opacity="0.08" stroke-width="1"/>
+      <rect x="20" y="20" width="40" height="40" fill="none" stroke="#EFECE3" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#dusk)"/>
+  <rect width="1600" height="900" fill="url(#geo)"/>
+  <g fill="#EFECE3" opacity="0.14">
+    <path d="M700 540 Q800 400 900 540Z"/>
+    <rect x="720" y="540" width="160" height="200" rx="4"/>
+    <rect x="770" y="430" width="60" height="110" rx="30"/>
+    <circle cx="800" cy="410" r="12"/>
+  </g>
+  <g fill="#75553C" opacity="0.5">
+    <rect x="0" y="720" width="1600" height="180"/>
+  </g>
+</svg>

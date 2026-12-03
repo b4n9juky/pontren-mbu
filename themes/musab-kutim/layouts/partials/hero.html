@@ -1,0 +1,50 @@
+{{- $heroImg := .Site.Params.heroImage | default "images/hero.svg" -}}
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+  <div class="absolute inset-0 bg-cover bg-center" style="background-image:url('{{ $heroImg | relURL }}');"></div>
+  <div class="absolute inset-0" style="background:linear-gradient(135deg, rgba(117,85,60,0.85) 0%, rgba(102,110,82,0.75) 100%);"></div>
+
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <svg class="float-slow absolute left-[8%] top-[18%] h-24 w-24 text-sand-100/20" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="15" y="15" width="70" height="70" transform="rotate(45 50 50)"></rect>
+      <rect x="30" y="30" width="40" height="40" transform="rotate(45 50 50)"></rect>
+    </svg>
+    <svg class="float-slower absolute right-[10%] top-[28%] h-32 w-32 text-sand-100/15" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2">
+      <circle cx="50" cy="50" r="40"></circle>
+      <circle cx="50" cy="50" r="28"></circle>
+      <path d="M50 10 L50 90 M10 50 L90 50"></path>
+    </svg>
+    <svg class="float-slower absolute right-[22%] bottom-[14%] h-20 w-20 text-terracotta-500/30" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M50 8 L92 50 L50 92 L8 50 Z"></path>
+      <path d="M50 30 L70 50 L50 70 L30 50 Z"></path>
+    </svg>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center pt-28 pb-24">
+    <span class="hero-anim d1 inline-flex items-center gap-2 rounded-full border border-sand-100/40 bg-sand-100/10 px-4 py-1.5 text-xs sm:text-sm font-medium text-sand-100 backdrop-blur-sm">
+      <svg class="h-4 w-4 text-terracotta-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      {{ .Site.Params.heroBadge | default "Kutai Timur • Kalimantan Timur" }}
+    </span>
+
+    <h1 class="hero-anim d2 mt-6 font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight text-sand-100">
+      {{ .Site.Params.heroTitle | default "Membentuk Generasi Qur'ani, Berakhlak Mulia & Berwawasan Luas" }}
+    </h1>
+
+    <p class="hero-anim d3 mx-auto mt-6 max-w-2xl text-base sm:text-lg text-sand-100/90 leading-relaxed">
+      {{ .Site.Params.heroSubtitle | default "Pondok Pesantren Mus'ab bin Umair hadir di Kutai Timur untuk membina santri dengan ilmu, iman, dan adab menuju generasi yang unggul dan berdaya saing global." }}
+    </p>
+
+    <div class="hero-anim d4 mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="{{ "psb/" | relURL }}" class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-terracotta-500 px-7 py-3.5 text-sm font-semibold text-sand-100 shadow-lg transition hover:bg-umber-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sand-100">
+        Daftar Santri Baru
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="{{ "profil/" | relURL }}" class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-sand-100/60 px-7 py-3.5 text-sm font-semibold text-sand-100 transition hover:bg-sand-100 hover:text-umber-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sand-100">
+        Jelajahi Profil
+      </a>
+    </div>
+  </div>
+
+  <a href="#statistik" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-sand-100/70 hover:text-sand-100 transition" aria-label="Gulir ke bawah">
+    <svg class="h-7 w-7 animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+  </a>
+</section>

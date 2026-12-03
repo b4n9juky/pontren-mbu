@@ -1,0 +1,45 @@
+<header id="site-header" class="header-transparent fixed top-0 left-0 w-full z-50 border-b border-transparent">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between py-4">
+      <a href="{{ "" | relURL }}" class="flex items-center gap-3 group" aria-label="{{ .Site.Title }}">
+        <img src="{{ "images/logo.svg" | relURL }}" alt="Logo {{ .Site.Title }}" class="h-10 w-10 sm:h-11 sm:w-11">
+        <span class="brand-text leading-tight">
+          <span class="block text-sm sm:text-base font-extrabold tracking-tight">Mus'ab bin Umair</span>
+          <span class="block text-[10px] sm:text-xs font-medium tracking-widest uppercase opacity-80">Kutai Timur</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7" aria-label="Navigasi utama">
+        {{ range .Site.Menus.main }}
+          {{ if .Params.cta }}
+            <a href="{{ .URL | relURL }}" class="ml-2 inline-flex items-center rounded-full bg-terracotta-500 px-5 py-2.5 text-sm font-semibold text-sand-100 shadow-sm transition hover:bg-umber-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-umber-700">
+              {{ .Name }}
+            </a>
+          {{ else }}
+            <a href="{{ .URL | relURL }}" class="nav-link text-sm font-medium">{{ .Name }}</a>
+          {{ end }}
+        {{ end }}
+      </nav>
+
+      <button id="mobile-toggle" type="button" class="md:hidden inline-flex flex-col justify-center items-center gap-1.5 h-10 w-10 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-500" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="hamburger-line block h-0.5 w-6 rounded"></span>
+        <span class="hamburger-line block h-0.5 w-6 rounded"></span>
+        <span class="hamburger-line block h-0.5 w-6 rounded"></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="md:hidden bg-sand-100/98 backdrop-blur-md border-t border-sand-200">
+    <nav class="mx-auto max-w-7xl px-4 sm:px-6 py-3 flex flex-col" aria-label="Navigasi seluler">
+      {{ range .Site.Menus.main }}
+        {{ if .Params.cta }}
+          <a href="{{ .URL | relURL }}" class="mt-2 mb-1 inline-flex items-center justify-center rounded-full bg-terracotta-500 px-5 py-3 text-sm font-semibold text-sand-100">
+            {{ .Name }}
+          </a>
+        {{ else }}
+          <a href="{{ .URL | relURL }}" class="py-3 text-sm font-medium text-umber-700 border-b border-sand-200/70 last:border-0 hover:text-terracotta-500 transition-colors">{{ .Name }}</a>
+        {{ end }}
+      {{ end }}
+    </nav>
+  </div>
+</header>

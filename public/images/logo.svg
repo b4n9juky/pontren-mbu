@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Logo Mus'ab bin Umair">
+  <rect width="64" height="64" rx="14" fill="#75553C"/>
+  <path d="M32 8 38 22 53 22 41 32 46 47 32 38 18 47 23 32 11 22 26 22Z" fill="#AE8466"/>
+  <path d="M32 16 36 26 47 26 38 33 42 44 32 37 22 44 26 33 17 26 28 26Z" fill="#EFECE3"/>
+  <circle cx="32" cy="32" r="6" fill="#666E52"/>
+</svg>
