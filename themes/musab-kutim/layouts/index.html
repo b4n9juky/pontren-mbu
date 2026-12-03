@@ -6,10 +6,10 @@
   <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-2xl border border-sand-200 bg-sand-200 shadow-lg">
       {{ $stats := slice
-        (dict "value" .Site.Params.stats.santri "label" "Santri Aktif" "icon" "users")
-        (dict "value" .Site.Params.stats.pengajar "label" "Tenaga Pengajar" "icon" "teacher")
-        (dict "value" .Site.Params.stats.tahfidz "label" "Program Tahfidz" "icon" "book")
-        (dict "value" .Site.Params.stats.ekstrakurikuler "label" "Ekstrakurikuler" "icon" "star")
+        (dict "value" .Site.Params.stats.santri "label" "Santri Aktif")
+        (dict "value" .Site.Params.stats.pengajar "label" "Tenaga Pengajar")
+        (dict "value" .Site.Params.stats.tahfidz "label" "Program Tahfidz")
+        (dict "value" .Site.Params.stats.ekstrakurikuler "label" "Ekstrakurikuler")
       }}
       {{ range $stats }}
       <div class="flex flex-col items-center justify-center gap-2 bg-sand-100 px-4 py-7 text-center">

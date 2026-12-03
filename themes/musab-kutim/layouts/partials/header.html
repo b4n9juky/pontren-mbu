@@ -29,7 +29,7 @@
     </div>
   </div>
 
-  <div id="mobile-menu" class="md:hidden bg-sand-100/98 backdrop-blur-md border-t border-sand-200">
+  <div id="mobile-menu" class="md:hidden bg-sand-100/98 backdrop-blur-md border-t border-sand-200" aria-hidden="true" inert>
     <nav class="mx-auto max-w-7xl px-4 sm:px-6 py-3 flex flex-col" aria-label="Navigasi seluler">
       {{ range .Site.Menus.main }}
         {{ if .Params.cta }}

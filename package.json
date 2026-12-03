@@ -1,0 +1,15 @@
+{
+  "name": "musab-kutim",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website Pondok Pesantren Mus'ab bin Umair, Kutai Timur",
+  "scripts": {
+    "build:css": "tailwindcss -i ./themes/musab-kutim/assets/css/tailwind.css -o ./themes/musab-kutim/assets/css/app.css --minify",
+    "build": "npm run build:css && hugo --gc --minify",
+    "dev": "npm run build:css && hugo server",
+    "watch:css": "tailwindcss -i ./themes/musab-kutim/assets/css/tailwind.css -o ./themes/musab-kutim/assets/css/app.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

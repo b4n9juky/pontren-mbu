@@ -24,28 +24,9 @@
 <link rel="icon" type="image/svg+xml" href="{{ "images/logo.svg" | relURL }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap">
 
-<script src="https://cdn.tailwindcss.com?plugins=typography"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          sand: { 100: '#EFECE3', 200: '#D6C8B5' },
-          terracotta: { 500: '#AE8466' },
-          umber: { 700: '#75553C' },
-          olive: { 600: '#666E52' }
-        },
-        fontFamily: {
-          sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-          serif: ['Amiri', 'Georgia', 'serif']
-        }
-      }
-    }
-  };
-</script>
-
-{{- $css := resources.Get "css/main.css" | minify | fingerprint -}}
+{{- $css := resources.Get "css/app.css" | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 
 {{- if .IsPage }}

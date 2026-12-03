@@ -41,17 +41,25 @@
   setHeaderState();
 
   if (mobileToggle && mobileMenu) {
-    mobileToggle.addEventListener('click', function () {
-      var open = mobileMenu.classList.toggle('is-open');
+    function setMenuOpen(open) {
+      mobileMenu.classList.toggle('is-open', open);
+      mobileMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
+      if (open) {
+        mobileMenu.removeAttribute('inert');
+      } else {
+        mobileMenu.setAttribute('inert', '');
+      }
       mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       mobileToggle.classList.toggle('is-active', open);
+    }
+
+    mobileToggle.addEventListener('click', function () {
+      setMenuOpen(!mobileMenu.classList.contains('is-open'));
     });
 
     mobileMenu.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () {
-        mobileMenu.classList.remove('is-open');
-        mobileToggle.setAttribute('aria-expanded', 'false');
-        mobileToggle.classList.remove('is-active');
+        setMenuOpen(false);
       });
     });
   }

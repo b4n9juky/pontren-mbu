@@ -1,32 +1,30 @@
 {{- if .IsHome -}}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "EducationalOrganization",
-  "name": "{{ .Site.Title }}",
-  "description": "{{ .Site.Params.description }}",
-  "url": "{{ .Site.BaseURL }}",
-  "logo": "{{ "images/logo.svg" | absURL }}",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "{{ .Site.Params.address }}",
-    "addressRegion": "Kalimantan Timur",
-    "addressCountry": "ID"
-  },
-  "telephone": "{{ .Site.Params.phone }}",
-  "email": "{{ .Site.Params.email }}"
-}
-</script>
+{{- $address := dict
+  "@type" "PostalAddress"
+  "streetAddress" .Site.Params.address
+  "addressRegion" "Kalimantan Timur"
+  "addressCountry" "ID" -}}
+{{- $org := dict
+  "@context" "https://schema.org"
+  "@type" "EducationalOrganization"
+  "name" .Site.Title
+  "description" .Site.Params.description
+  "url" .Site.BaseURL
+  "logo" ("images/logo.svg" | absURL)
+  "address" $address
+  "telephone" .Site.Params.phone
+  "email" .Site.Params.email -}}
+<script type="application/ld+json">{{ $org | jsonify | safeJS }}</script>
 {{- else if .IsPage -}}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "NewsArticle",
-  "headline": "{{ .Title }}",
-  "datePublished": "{{ .Date.Format "2006-01-02" }}",
-  "author": { "@type": "Person", "name": "{{ .Params.author | default .Site.Params.author }}" },
-  "publisher": { "@type": "Organization", "name": "{{ .Site.Title }}" },
-  "description": "{{ .Description | default .Summary }}"
-}
-</script>
+{{- $author := dict "@type" "Person" "name" (.Params.author | default .Site.Params.author) -}}
+{{- $publisher := dict "@type" "Organization" "name" .Site.Title -}}
+{{- $article := dict
+  "@context" "https://schema.org"
+  "@type" "NewsArticle"
+  "headline" .Title
+  "datePublished" (.Date.Format "2006-01-02")
+  "author" $author
+  "publisher" $publisher
+  "description" (.Description | default .Summary) -}}
+<script type="application/ld+json">{{ $article | jsonify | safeJS }}</script>
 {{- end -}}
