@@ -100,7 +100,7 @@
       {{ range first 3 $berita }}
       <article class="reveal group flex flex-col overflow-hidden rounded-2xl border border-sand-200 bg-white/40 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
         <a href="{{ .RelPermalink }}" class="block overflow-hidden">
-          <img src="{{ (.Params.image | default "images/berita-1.svg") | relURL }}" alt="{{ .Title }}" loading="lazy" class="h-48 w-full object-cover transition duration-500 group-hover:scale-105">
+          <img src="{{ (.Params.image | default "images/berita-1.svg") | relURL }}" alt="{{ .Title }}" loading="lazy" decoding="async" class="h-48 w-full object-cover transition duration-500 group-hover:scale-105">
         </a>
         <div class="flex flex-1 flex-col p-6">
           <div class="mb-3 flex items-center gap-3 text-xs text-olive-600">
