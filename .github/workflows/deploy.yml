@@ -47,5 +47,6 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: deploy
           publish_dir: ./public
-          force_orphan: true
+          force_orphan: false
+          keep_files: false
           commit_message: "deploy: build ${{ github.sha }}"
