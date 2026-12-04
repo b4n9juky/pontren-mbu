@@ -1,7 +1,7 @@
 ---
 title: Ujian Akhir Semester Ganjil 2026/2027 Pondok Pesantren Resmi Dimulai, Diawali dengan Ujian Lisan
 date: 2026-12-04T13:36:17.886Z
-kategori: Prestasi
+kategori: berita
 waktu_baca: 3 Menit
 gambar: ""
 ringkasan: ""
