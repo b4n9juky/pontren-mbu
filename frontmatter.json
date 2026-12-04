@@ -1,3 +1,60 @@
 {
-  "$schema": "https://frontmatter.codes/frontmatter.schema.json"
+  "$schema": "https://frontmatter.codes/frontmatter.schema.json",
+  "frontMatter.framework.id": "hugo",
+  "frontMatter.git.enabled": true,
+  "frontMatter.git.commitMessage": "Update konten via Front Matter CMS",
+  "frontMatter.content.publicFolder": "static",
+  "frontMatter.preview.host": "http://localhost:1313",
+  "frontMatter.content.pageFolders": [
+    {
+      "title": "Berita & Agenda",
+      "path": "[[workspace]]/content/berita"
+    }
+  ],
+  "frontMatter.taxonomy.contentTypes": [
+    {
+      "name": "default",
+      "pageBundle": false,
+      "previewPath": "berita",
+      "fields": [
+        {
+          "title": "Judul Berita",
+          "name": "title",
+          "type": "string",
+          "single": true
+        },
+        {
+          "title": "Tanggal Publikasi",
+          "name": "date",
+          "type": "datetime",
+          "default": "{{now}}",
+          "isPublishDate": true
+        },
+        {
+          "title": "Kategori",
+          "name": "kategori",
+          "type": "choice",
+          "choices": ["Prestasi", "Akademik", "Keislaman"],
+          "default": "Prestasi"
+        },
+        {
+          "title": "Estimasi Waktu Baca",
+          "name": "waktu_baca",
+          "type": "string",
+          "default": "3 Menit"
+        },
+        {
+          "title": "Foto Sampul (Rasio 16:9)",
+          "name": "gambar",
+          "type": "image",
+          "isPreviewImage": true
+        },
+        {
+          "title": "Ringkasan Singkat",
+          "name": "ringkasan",
+          "type": "string"
+        }
+      ]
+    }
+  ]
 }
