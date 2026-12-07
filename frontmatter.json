@@ -34,17 +34,20 @@
           "isPublishDate": true
         },
         {
-          "title": "Kategori",
-          "name": "kategori",
-          "type": "choice",
-          "choices": ["Prestasi", "Akademik", "Keislaman"],
-          "default": "Prestasi"
+          "title": "Penulis",
+          "name": "author",
+          "type": "string",
+          "default": "Humas Pesantren"
         },
         {
-          "title": "Estimasi Waktu Baca",
-          "name": "waktu_baca",
-          "type": "string",
-          "default": "3 Menit"
+          "title": "Kategori",
+          "name": "categories",
+          "type": "categories"
+        },
+        {
+          "title": "Tag",
+          "name": "tags",
+          "type": "tags"
         },
         {
           "title": "Foto Sampul (Rasio 16:9)",
@@ -55,9 +58,14 @@
           "isPreviewImage": true
         },
         {
-          "title": "Ringkasan Singkat",
-          "name": "ringkasan",
+          "title": "Ringkasan / Deskripsi Singkat",
+          "name": "description",
           "type": "string"
+        },
+        {
+          "title": "Status Draf",
+          "name": "draft",
+          "type": "draft"
         }
       ]
     }

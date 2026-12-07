@@ -1,10 +1,10 @@
 ---
 title: 25 Santri Mus’ab bin Umair Wisuda Tahfidz 30 Juz
 date: 2026-12-07T06:42:30.123Z
-kategori: Prestasi
-waktu_baca: 3 Menit
-gambar: /wisuda tahfidz.jpeg
-ringkasan: ""
+author: Humas Pesantren
+categories: [Prestasi]
+image: images/wisuda-tahfidz.jpeg
+description: ""
 keywords:
     - Pondok Pesantren Mus'ab bin Umair
     - Santri penghafal Al-Qur'an

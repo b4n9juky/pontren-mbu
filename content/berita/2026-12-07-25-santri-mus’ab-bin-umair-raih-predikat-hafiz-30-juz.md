@@ -1,10 +1,10 @@
 ---
 title: 25 Santri Mus’ab bin Umair Raih Predikat Hafiz 30 Juz
 date: 2026-12-07T07:09:36.568Z
-kategori: Prestasi
-waktu_baca: 3 Menit
-gambar: /wisuda tahfidz.jpeg
-ringkasan: Sebanyak 25 santri Ponpes Mus’ab bin Umair dari jenjang MTs dan MA meraih predikat hafiz 30 juz dalam wisuda tahfidz di Kutai Timur.
+author: Humas Pesantren
+categories: [Prestasi]
+image: images/wisuda-tahfidz.jpeg
+description: Sebanyak 25 santri Ponpes Mus’ab bin Umair dari jenjang MTs dan MA meraih predikat hafiz 30 juz dalam wisuda tahfidz di Kutai Timur.
 keywords:
     - Santri penghafal 30 juz
 slug: 25-santri-mus’ab-bin-umair-raih-predikat-hafiz-30-juz
@@ -12,7 +12,7 @@ slug: 25-santri-mus’ab-bin-umair-raih-predikat-hafiz-30-juz
 **KUTAI TIMUR** – Menghafal Al-Qur’an hingga 30 juz merupakan pencapaian besar yang membutuhkan proses panjang, kedisiplinan, dan komitmen yang kuat. Sebanyak 25 santri Pondok Pesantren Mus’ab bin Umair berhasil membuktikan pencapaian tersebut dan mengikuti prosesi wisuda tahfidz pada Minggu (21/3/2021).
 
 Para santri yang berasal dari jenjang Madrasah Tsanawiyah (MTs) dan Madrasah Aliyah (MA) tersebut diwisuda dalam sebuah kegiatan yang berlangsung di lingkungan Pondok Pesantren Mus’ab bin Umair, Jalan Poros Bontang–Samarinda KM 19, Desa Danau Redan, Kecamatan Teluk Pandan, Kabupaten Kutai Timur.
-![](/wisuda%20tahfidz.jpeg)
+![](/images/wisuda-tahfidz.jpeg)
 
 Kegiatan ini menjadi bentuk penghargaan pesantren atas kesungguhan para santri dalam menyelesaikan hafalan Al-Qur’an sebanyak 30 juz. Momen tersebut juga menghadirkan kebanggaan tersendiri bagi para wali santri yang menyaksikan keberhasilan anak-anak mereka.
 
