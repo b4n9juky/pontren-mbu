@@ -11,7 +11,7 @@ tags:
     - Kegiatan Outdoor
 image: /SaveClip.App_652771605_18084925894999038_3552946348336041444_n.jpg
 description: Santri SMP dan MA Mus’ab Bin Umair mengikuti Edu-Fun Camp 2024 di Bukit Hijau Kandolo, Kutim, untuk membangun karakter dan kebersamaan.
-draft: true
+draft: false
 ---
 
 **Kutim** – Pondok Pesantren Islam Terpadu Mus’ab Bin Umair menyelenggarakan kegiatan *Edu-Fun Camp 2024* yang diikuti oleh para santri tingkat SMP dan Madrasah Aliyah (MA). Kegiatan ini berlangsung di kawasan Bukit Hijau Kandolo, Kabupaten Kutai Timur (Kutim), dengan menghadirkan suasana pembelajaran yang berbeda melalui aktivitas di alam terbuka.
