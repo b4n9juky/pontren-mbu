@@ -4,6 +4,9 @@
   "frontMatter.git.enabled": true,
   "frontMatter.git.commitMessage": "Update konten via Front Matter CMS",
   "frontMatter.content.publicFolder": "static",
+  "frontMatter.media.pasteBehavior": "auto",
+  "frontMatter.media.pasteFolder": "[[workspace]]/static/images",
+  "frontMatter.media.pasteFileName": "{filename}-{date}",
   "frontMatter.preview.host": "http://localhost:1313",
   "frontMatter.content.pageFolders": [
     {
@@ -45,8 +48,10 @@
         },
         {
           "title": "Foto Sampul (Rasio 16:9)",
-          "name": "gambar",
+          "name": "image",
           "type": "image",
+          "default": "images/berita-1.svg",
+          "description": "Disimpan ke static/images/. Path otomatis diawali /images/ agar terbaca Hugo.",
           "isPreviewImage": true
         },
         {
