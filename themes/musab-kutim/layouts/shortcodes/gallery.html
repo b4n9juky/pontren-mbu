@@ -1,12 +1,15 @@
-{{- $images := .Get "images" | split "," -}}
+{{- $raw := .Get "images" | default "" -}}
+{{- $images := strings.Split $raw "," -}}
 {{- $cols := .Get "cols" | default "3" -}}
 <div class="my-8">
   <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 {{ if eq $cols "4" }}md:grid-cols-4{{ else if eq $cols "2" }}md:grid-cols-2{{ else }}md:grid-cols-3{{ end }}">
     {{- range $images }}
-    {{- $src := . | trim " " | relURL }}
-    <a href="{{ $src }}" target="_blank" rel="noopener noreferrer" class="group block overflow-hidden rounded-xl border border-sand-200 bg-white/55 shadow-sm">
-      <img src="{{ $src }}" alt="Dokumentasi Galeri" loading="lazy" class="h-48 w-full object-cover transition duration-300 group-hover:scale-105">
+    {{- $src := strings.TrimSpace . | relURL }}
+    {{- with $src }}
+    <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="group block overflow-hidden rounded-xl border border-sand-200 bg-white/55 shadow-sm">
+      <img src="{{ . }}" alt="Dokumentasi Galeri" loading="lazy" class="h-48 w-full object-cover transition duration-300 group-hover:scale-105">
     </a>
+    {{- end }}
     {{- end }}
   </div>
 </div>

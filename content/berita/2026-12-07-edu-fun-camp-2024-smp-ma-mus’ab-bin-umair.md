@@ -26,5 +26,5 @@ Melalui Edu-Fun Camp 2024, Pondok Pesantren Mus’ab Bin Umair terus berupaya me
 
 Kegiatan ini menjadi salah satu bentuk komitmen pesantren dalam menciptakan pengalaman pendidikan yang menyenangkan, bermakna, dan mendukung tumbuh kembang generasi muslim yang berilmu serta berakhlak mulia.
 
-{{< gallery images="images/foto-1.jpg, images/foto-2.jpg, images/foto-3.jpg" >}}
+{{< gallery images="images/kemping1.jpg, images/kemping2.jpg" >}}
 
