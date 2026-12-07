@@ -1,14 +1,16 @@
 {
   "static": {
-    "kemping1.jpg": {
-      "alt": "",
-      "caption": "",
-      "title": ""
-    },
-    "kemping2.jpg": {
-      "alt": "",
-      "caption": "",
-      "title": ""
+    "images": {
+      "kemping1.jpg": {
+        "alt": "",
+        "caption": "",
+        "title": ""
+      },
+      "kemping2.jpg": {
+        "alt": "",
+        "caption": "",
+        "title": ""
+      }
     },
     "kemping_2024.jpg": {
       "alt": "",

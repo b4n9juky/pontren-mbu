@@ -9,7 +9,7 @@ tags:
     - Santri
     - Pendidikan
     - Kegiatan Outdoor
-image: /SaveClip.App_652771605_18084925894999038_3552946348336041444_n.jpg
+image: /kemping_2024.jpg
 description: Santri SMP dan MA Mus’ab Bin Umair mengikuti Edu-Fun Camp 2024 di Bukit Hijau Kandolo, Kutim, untuk membangun karakter dan kebersamaan.
 draft: false
 ---
@@ -27,5 +27,5 @@ Melalui Edu-Fun Camp 2024, Pondok Pesantren Mus’ab Bin Umair terus berupaya me
 Kegiatan ini menjadi salah satu bentuk komitmen pesantren dalam menciptakan pengalaman pendidikan yang menyenangkan, bermakna, dan mendukung tumbuh kembang generasi muslim yang berilmu serta berakhlak mulia.
 
 ```markdown
-{{< gallery images="images/kemping1.jpg, images/kemping2.jpg" cols="2" >}}
+{{< gallery images="images/foto-1.jpg, images/foto-2.jpg, images/foto-3.jpg" >}}
 ```
