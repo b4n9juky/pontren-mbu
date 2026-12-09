@@ -5,9 +5,9 @@ author: Humas Pesantren
 categories:
     - Kegiatan
 tags: []
-image: images/berita-1.svg
+image: images/khutbah-taaruf-mbu.png
 description: Khutbah Ta'aruf Pondok Pesantren Mus'ab bin Umair menjadi momentum pengenalan nilai-nilai pesantren sekaligus penguatan niat, adab, dan semangat santri dalam menuntut ilmu.
-draft: true
+draft: false
 ---
 # Khutbah Ta'aruf, Awali Perjalanan Santri dengan Semangat Menuntut Ilmu
 
