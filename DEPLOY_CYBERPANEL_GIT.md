@@ -1,6 +1,12 @@
-# Deploy via GitHub + CyberPanel Git Manager
+# Deploy via GitHub + CyberPanel (Server `mbu.sch.id`)
 
-Panduan deploy otomatis **Pondok Pesantren Mus'ab bin Umair** menggunakan repositori GitHub `b4n9juky/pontren-mbu` dan fitur **Git Manager** bawaan CyberPanel.
+Panduan deploy otomatis **Pondok Pesantren Mus'ab bin Umair** ke server CyberPanel.
+
+- Repository: `https://github.com/b4n9juky/pontren-mbu`
+- Domain produksi: `https://mbu.sch.id`
+- Server: `103.146.202.74` (SSH port `2266`), user `mbusc8923`
+- Home direktori: `/home/mbu.sch.id`
+- Webroot: `/home/mbu.sch.id/public_html`
 
 ## Arsitektur
 
@@ -8,106 +14,131 @@ Panduan deploy otomatis **Pondok Pesantren Mus'ab bin Umair** menggunakan reposi
 main branch   ──►  GitHub Actions  ──►  deploy branch (hasil build Hugo)
                                               │
                                               ▼
-                                   CyberPanel Git Manager
-                                   (clone/pull ke public_html)
+                                    Cron (tiap 2 menit)
+                                    git fetch deploy + rsync
                                               │
                                               ▼
-                                     https://musabkutim.sch.id
+                                  /home/mbu.sch.id/public_html
+                                              │
+                                              ▼
+                                     https://mbu.sch.id
 ```
 
 - **`main`** berisi source code (konten, tema, workflow) — `public/` di-ignore.
 - **`deploy`** adalah branch hasil build (HTML/CSS/JS/asset siap tayang), dibuat otomatis oleh GitHub Actions.
-- **CyberPanel Git Manager** menarik branch `deploy` ke `public_html`.
+- **Cron** menarik branch `deploy` ke `public_html` lewat clone terpisah + `rsync` (webroot tetap bersih tanpa `.git`).
 
-## 1. Aktifkan Workflow (sekali saja)
+> **Webhook CyberPanel tidak dipakai.** Endpoint webhook CyberPanel (`/websites/<domain>/webhook`) mengembalikan **HTTP 500** (bug panel) dan tidak dapat diandalkan. Otomasi memakai **cron pull**. Jangan tambahkan webhook di GitHub.
 
-Workflow tersedia di `.github/workflows/deploy.yml`. Commit dan push ke `main`:
+## 1. GitHub Actions (build `main` → `deploy`)
 
-```bash
-git add .github/workflows/deploy.yml
-git commit -m "ci: build Hugo and publish to deploy branch"
-git push origin main
-```
+Workflow ada di `.github/workflows/deploy.yml`. Setiap push ke `main`:
 
-Setelah push selesai, cek tab **Actions** di GitHub. Workflow akan:
 1. Install dependency & build Tailwind (`npm run build:css`).
 2. Build Hugo (`hugo --gc --minify`).
-3. Push hasil build ke branch `deploy`.
+3. Push hasil `public/` ke branch `deploy` via `peaceiris/actions-gh-pages`.
 
-> Opsional: set **baseURL** custom di *Settings → Secrets and variables → Actions → Variables* dengan nama `BASE_URL` (contoh `https://musabkutim.sch.id/`). Jika tidak diisi, default memakai `https://musabkutim.sch.id/`.
+Opsional: set variabel `BASE_URL` di *Settings → Secrets and variables → Actions → Variables* (default `https://mbu.sch.id/`).
 
-## 2. Buat Website di CyberPanel
+Cek hasil build di tab **Actions** GitHub; branch `deploy` harus bertambah commit `deploy: build <sha>`.
 
-1. Login CyberPanel → **Websites → Create Website**.
-2. Isi:
-   - **Domain:** `musabkutim.sch.id`
-   - **PHP:** 8.1 / 8.2
-   - **SSL:** centang agar HTTPS otomatis
-3. Klik **Create Website**.
-
-## 3. Hubungkan Git Manager ke Branch `deploy`
-
-1. Di CyberPanel buka **Websites → List Websites**, klik domain → **Manage**.
-2. Pilih menu **Git** (atau **Git Manager** di sidebar).
-3. Isi form:
-   - **Repository URL:** `https://github.com/b4n9juky/pontren-mbu.git`
-   - **Branch:** `deploy`
-   - **Path:** `/home/musabkutim.sch.id/public_html`
-4. Klik **Create / Clone**.
-
-CyberPanel akan menarik isi branch `deploy` (file hasil build) ke `public_html`. Pastikan tidak ada file lama yang mengganggu (hapus `index.php`/`index.html` bawaan CyberPanel bila ada).
-
-> Repository bersifat **public** sehingga tidak perlu kredensial. Jika dijadikan private, gunakan Personal Access Token pada format URL:
-> `https://<USERNAME>:<TOKEN>@github.com/b4n9juky/pontren-mbu.git`
-
-## 4. Update Otomatis (Webhook)
-
-Setelah repo ter-clone:
-
-1. Di halaman Git Manager, salin **Webhook URL** yang ditampilkan CyberPanel.
-2. Buka repo GitHub → **Settings → Webhooks → Add webhook**.
-3. Isi:
-   - **Payload URL:** Webhook URL dari CyberPanel
-   - **Content type:** `application/json`
-   - **Which events:** *Just the push event*
-4. Simpan.
-
-Alur selanjutnya otomatis: `git push` ke `main` → Actions build → update `deploy` → GitHub memanggil webhook → CyberPanel `git pull` di `public_html`.
-
-> Catatan: webhook push ke `deploy` juga diperlukan. Jika webhook hanya memantau `main`, tambahkan webhook kedua atau arahkan pull manual (langkah 5).
-
-## 5. Pull Manual (fallback)
-
-Bila webhook tidak tersedia:
-
-1. Buka **Git Manager** di CyberPanel.
-2. Klik tombol **Pull** pada repo yang sudah dibuat.
-
-Atau lewat SSH:
+## 2. Clone Sumber Deploy di Server (sekali saja)
 
 ```bash
-cd /home/musabkutim.sch.id/public_html
-git pull origin deploy
+ssh mbusc8923@103.146.202.74 -p 2266
+
+# clone branch deploy ke folder terpisah (bukan webroot)
+git clone -b deploy https://github.com/b4n9juky/pontren-mbu.git ~/deploy-src
 ```
 
-## 6. SSL / Let's Encrypt
+Repo bersifat **public** sehingga clone via HTTPS tidak butuh kredensial.
 
-1. Dashboard CyberPanel → **SSL → Manage SSL**.
-2. Pilih domain `musabkutim.sch.id`.
-3. Klik **Issue SSL** dan pastikan status sukses.
+## 3. Script Deploy (`~/deploy-site.sh`)
+
+Buat file `/home/mbu.sch.id/deploy-site.sh`:
+
+```bash
+#!/bin/bash
+set -e
+SRC="/home/mbu.sch.id/deploy-src"
+DEST="/home/mbu.sch.id/public_html"
+
+cd "$SRC"
+git fetch origin deploy
+git reset --hard origin/deploy
+
+rsync -a --delete --exclude=.git --exclude=.well-known/ "$SRC/" "$DEST/"
+```
+
+```bash
+chmod +x ~/deploy-site.sh
+```
+
+Penjelasan:
+- `git reset --hard origin/deploy` menyamakan source dengan build terbaru.
+- `rsync -a --delete` menyamakan isi `public_html` persis seperti branch `deploy` (file lama yang tak ada di build ikut terhapus).
+- `--exclude=.git` dan `--exclude=.well-known/` melindungi folder git dan SSL.
+- Webroot **tidak** berisi `.git` sehingga aman dan tidak tercampur source.
+
+## 4. Cron Otomatis (tiap 2 menit)
+
+```bash
+crontab -e
+```
+
+Tambahkan:
+
+```
+*/2 * * * * /home/mbu.sch.id/deploy-site.sh >> /home/mbu.sch.id/deploy.log 2>&1
+```
+
+Verifikasi:
+
+```bash
+crontab -l
+tail -f /home/mbu.sch.id/deploy.log
+systemctl is-active cron
+```
+
+Alur akhir: `git push` ke `main` → Actions build → update branch `deploy` → cron menarik ke `public_html` (maks 2 menit).
+
+## 5. Deploy Manual (fallback)
+
+```bash
+bash /home/mbu.sch.id/deploy-site.sh
+```
+
+Atau paksa ambil tepat sekarang:
+
+```bash
+cd ~/deploy-src && git fetch origin deploy && git reset --hard origin/deploy
+rsync -a --delete --exclude=.git --exclude=.well-known/ ~/deploy-src/ ~/public_html/
+```
+
+## 6. SSL / Panel
+
+- Panel CyberPanel: `https://103.146.202.74:8090` (aktifkan lewat `https://server.mbu.sch.id:8090` agar sertifikat valid).
+- Sertifikat panel memakai `CN=server.mbu.sch.id` (Let's Encrypt). Saat mengakses panel pakai **domain** `server.mbu.sch.id`, bukan IP mentah (cert tidak cocok untuk IP).
+- Situs produksi `mbu.sch.id` berada di belakang Cloudflare.
 
 ## 7. Verifikasi
 
-1. Buka `https://musabkutim.sch.id`.
-2. Cek: beranda, menu (Profil, Program, Berita, PSB, Kontak), tampilan mobile, dan tombol *Scroll to Top*.
-3. Pastikan asset font/CSS termuat (HTTP 200) dan tidak ada error konsol.
+```bash
+curl -I https://mbu.sch.id/
+curl -I https://mbu.sch.id/images/logo_pondok_web.png
+curl -I https://mbu.sch.id/favicon.ico
+```
+
+Pastikan beranda, menu (Profil, Program, Berita, PSB, Kontak), tampilan mobile, tombol *Scroll to Top*, serta asset font/CSS termuat (HTTP 200) tanpa error konsol.
 
 ## Troubleshooting
 
 | Masalah | Solusi |
 |---|---|
-| Halaman 404 setelah pull | Pastikan branch `deploy` berisi `index.html` di root; cek `baseURL` sesuai domain. |
+| Halaman 404 setelah deploy | Pastikan branch `deploy` punya `index.html` di root; cek `baseURL`. |
 | CSS tidak ter-update | Pastikan workflow menjalankan `npm run build:css` sebelum Hugo. |
-| Webhook tidak memicu pull | Cek firewall server mengizinkan akses GitHub; gunakan pull manual. |
-| `.htaccess` hilang | Salin `.htaccess` dari `themes/musab-kutim/static/.htaccess` — pastikan ikut ter-build ke `public/`. |
-| SSL gagal | Pastikan DNS A record domain sudah mengarah ke IP VPS sebelum issue SSL. |
+| Webhook CyberPanel error 500 | Jangan pakai webhook; otomasi lewat cron `deploy-site.sh`. |
+| `fatal: no upstream branch` | Jalankan `git -C ~/deploy-src reset --hard origin/deploy` (cron sudah melakukan ini). |
+| `.htaccess` hilang | `.htaccess` ikut di branch `deploy` (dari `themes/musab-kutim/static/.htaccess`); `rsync` akan menyinkronkannya. |
+| Perubahan tidak muncul | Cek `~/deploy.log`, pastikan cron aktif, dan branch `deploy` sudah ter-update di GitHub Actions. |
+| Source code ikut ke webroot | Jangan clone `main` ke `public_html`; gunakan `deploy-src` + rsync (`deploy`). |
