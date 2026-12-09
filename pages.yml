@@ -1,0 +1,60 @@
+media:
+  input: static/images/uploads
+  output: /images
+
+content:
+  - name: berita
+    label: Artikel Berita
+    type: collection
+    path: content/berita
+    view:
+      fields: [ title, date, categories, draft ]
+      primary: title
+      sort: [ date ]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Judul Berita
+        type: string
+        required: true
+      - name: date
+        label: Tanggal Tayang
+        type: date
+        options:
+          time: true
+          format: yyyy-MM-dd'T'HH:mm:ss+08:00
+      - name: draft
+        label: Simpan sebagai Draf
+        type: boolean
+        default: false
+      - name: author
+        label: Penulis / Reporter
+        type: string
+        default: Redaksi
+      - name: categories
+        label: Kategori
+        type: select
+        options:
+          multiple: true
+          values:
+            - Nasional
+            - Daerah
+            - Ekonomi
+            - Teknologi
+            - Olahraga
+            - Hiburan
+      - name: tags
+        label: Tag / Topik
+        type: string
+        list: true
+      - name: image
+        label: Gambar Utama (Thumbnail)
+        type: image
+      - name: description
+        label: Ringkasan (SEO Meta Description)
+        type: text
+      - name: body
+        label: Isi Berita
+        type: rich-text
