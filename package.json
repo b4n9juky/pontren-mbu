@@ -7,6 +7,7 @@
     "build:css": "tailwindcss -i ./themes/musab-kutim/assets/css/main.css -o ./themes/musab-kutim/assets/css/app.css --minify",
     "build": "npm run build:css && hugo --gc --minify",
     "dev": "npm run build:css && hugo server",
+    "cms": "npm run dev",
     "watch:css": "tailwindcss -i ./themes/musab-kutim/assets/css/main.css -o ./themes/musab-kutim/assets/css/app.css --watch"
   },
   "devDependencies": {

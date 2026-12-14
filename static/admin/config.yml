@@ -1,0 +1,91 @@
+# Sveltia CMS configuration
+# Docs: https://sveltiacms.app/docs
+#
+# Local workflow (no proxy server required):
+#   1. npm run dev            -> Hugo dev server on http://localhost:1313
+#   2. Open http://localhost:1313/admin/index.html in Chrome/Edge
+#   3. Click "Work with Local Repository" and select this project folder
+#   4. Edit content, then commit the changes with Git as usual
+
+backend:
+  name: github
+  repo: b4n9juky/pontren-mbu
+  branch: main
+
+site_url: https://mbu.sch.id
+locale: id
+publish_mode: simple
+
+media_folder: static/images
+public_folder: /images
+
+collections:
+  - name: berita
+    label: Berita & Agenda
+    label_singular: Berita
+    description: Kabar terbaru, kegiatan, dan agenda pesantren.
+    icon: newspaper
+    folder: content/berita
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{title}} — {{date | date('DD MMM YYYY')}}"
+    fields:
+      - { name: title, label: Judul, widget: string }
+      - name: date
+        label: Tanggal
+        widget: datetime
+        date_format: "YYYY-MM-DD"
+        time_format: "HH:mm"
+        format: "YYYY-MM-DDTHH:mm:ssZ"
+      - { name: author, label: Penulis, widget: string, default: "Humas Pesantren", required: false }
+      - { name: categories, label: Kategori, widget: list, required: false, default: ["Kegiatan"] }
+      - { name: tags, label: Tag, widget: list, required: false }
+      - { name: summary, label: Ringkasan, widget: text, required: false }
+      - { name: description, label: Deskripsi (SEO), widget: text, required: false }
+      - { name: image, label: Gambar Utama, widget: image, required: false }
+      - { name: draft, label: Draf, widget: boolean, required: false, default: false }
+      - { name: body, label: Isi Berita, widget: markdown }
+
+  - divider: true
+
+  - name: halaman
+    label: Halaman Statis
+    description: Konten halaman utama, profil, program, dan PSB.
+    icon: description
+    files:
+      - name: beranda
+        label: Beranda
+        file: content/_index.md
+        fields:
+          - { name: title, label: Judul, widget: string }
+          - { name: description, label: Deskripsi, widget: text }
+          - { name: body, label: Konten, widget: markdown, required: false }
+      - name: profil
+        label: Profil Pesantren
+        file: content/profil/_index.md
+        fields:
+          - { name: title, label: Judul, widget: string }
+          - { name: description, label: Deskripsi, widget: text }
+          - { name: body, label: Konten, widget: markdown, required: false }
+      - name: program
+        label: Program Pendidikan
+        file: content/program/_index.md
+        fields:
+          - { name: title, label: Judul, widget: string }
+          - { name: description, label: Deskripsi, widget: text }
+          - { name: body, label: Konten, widget: markdown, required: false }
+      - name: psb
+        label: Pendaftaran Santri Baru
+        file: content/psb/_index.md
+        fields:
+          - { name: title, label: Judul, widget: string }
+          - { name: description, label: Deskripsi, widget: text }
+          - { name: body, label: Konten, widget: markdown, required: false }
+      - name: berita-index
+        label: Halaman Berita (Index)
+        file: content/berita/_index.md
+        fields:
+          - { name: title, label: Judul, widget: string }
+          - { name: description, label: Deskripsi, widget: text }
+          - { name: body, label: Konten, widget: markdown, required: false }
